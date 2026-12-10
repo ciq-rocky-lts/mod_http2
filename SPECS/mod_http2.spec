@@ -3,7 +3,7 @@
 
 Name:		mod_http2
 Version:	2.0.26
-Release:	2.3%{?dist}
+Release:	2.4%{?dist}
 Summary:	module implementing HTTP/2 for Apache 2
 License:	ASL 2.0
 URL:		https://icing.github.io/mod_h2/
@@ -24,6 +24,8 @@ Patch103: mod_http2-2.0.26-CVE-2025-49630.patch
 Patch104: mod_http2-2.0.26-CVE-2026-119618.patch
 # CVE-2026-57941 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/mod_http2/-/raw/c9/SOURCES/mod_http2-2.0.26-CVE-2026-57941.patch (relative to the source it omits `- stream = NULL;`; `+ stream = NULL;`)
 Patch105: mod_http2-2.0.26-CVE-2026-57941.patch
+# CVE-2026-137827 - h2_c2.c half of upstream httpd commit 2bdd1d8a4be2c35a35a0d4267e545e21c10e4571 (2.4.72)
+Patch106: mod_http2-2.0.26-CVE-2026-137827.patch
 
 BuildRequires: make
 BuildRequires:  gcc
@@ -63,6 +65,9 @@ echo "LoadModule proxy_http2_module modules/mod_proxy_http2.so" > %{buildroot}%{
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Thu Dec 10 2026 Jeff Uphoff <juphoff@ciq.com> - 2.0.26-2.4
+- Fix CVE-2026-137827
+
 * Thu Nov 12 2026 pmp <packager@ciq.com> - 2.0.26-2.3
 - Fix CVE-2026-57941
 
