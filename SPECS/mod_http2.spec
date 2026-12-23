@@ -3,7 +3,7 @@
 
 Name:		mod_http2
 Version:	2.0.26
-Release:	2.5%{?dist}
+Release:	2.6%{?dist}
 Summary:	module implementing HTTP/2 for Apache 2
 License:	ASL 2.0
 URL:		https://icing.github.io/mod_h2/
@@ -30,6 +30,8 @@ Patch106: mod_http2-2.0.26-CVE-2026-137827.patch
 Patch107: mod_http2-2.0.26-CVE-2026-138782.patch
 # CVE-2026-141404 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/mod_http2/-/raw/r9/SOURCES/mod_http2-2.0.26-CVE-2026-141404.patch
 Patch108: mod_http2-2.0.26-CVE-2026-141404.patch
+# CVE-2026-43951 - verbatim from icing/mod_h2: https://github.com/icing/mod_h2/commit/edb7b103f02daa2e1a9fa0f3efdf148ddeb7ad5e.patch (mod_http2 backport of httpd trunk r1935005; the httpd 2.4.x backport is 6ff9dc2fdbe7ffd2f8a6c9ffe9ec801d53c760ba, which also fixes modules/http/http_filters.c)
+Patch109: mod_http2-2.0.26-CVE-2026-43951.patch
 
 BuildRequires: make
 BuildRequires:  gcc
@@ -69,6 +71,9 @@ echo "LoadModule proxy_http2_module modules/mod_proxy_http2.so" > %{buildroot}%{
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Mon Dec 14 2026 pmp <packager@ciq.com> - 2.0.26-2.6
+- Fix CVE-2026-43951
+
 * Sat Dec 12 2026 pmp <packager@ciq.com> - 2.0.26-2.5
 - Fix CVE-2026-138782
 - Fix CVE-2026-141404
